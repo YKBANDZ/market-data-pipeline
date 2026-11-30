@@ -40,3 +40,10 @@ market-data-pipeline/
 ## Progress
 
 - [x] 01 – pandas basics: trades DataFrame, notional, filtering, groupby
+
+Git Instructions
+cd into the project folder.
+Switch the venv on.
+Run git pull, which only matters if you've worked from another machine.
+Code.
+Run git add → git commit -m "<what you did>" → git push.
