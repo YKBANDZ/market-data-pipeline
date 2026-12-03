@@ -101,12 +101,12 @@ Table: `prices`
 |---|---|---|
 | ticker | TEXT | yfinance symbol, e.g. `AAPL`, `BARC.L`, `GBPUSD=X` |
 | date | TEXT | ISO format `YYYY-MM-DD` (SQLite has no native date type) |
-| open | REAL | |
-| high | REAL | |
-| low | REAL | |
-| close | REAL | |
-| adj_close | REAL | |
-| volume | INTEGER | Nullable: not meaningful for FX |
+| Close | float64 | |
+| High | float64 | |
+| Low | float64 | |
+| Open | float64 | |
+| volume | int64 | |
+| adj_close | float64 | Nullable: not meaningful for FX |
 
 **Primary key: (ticker, date).** Only one row can exist per ticker per day, so re-running the pipeline cannot create duplicates; the database rejects them.
 
@@ -114,12 +114,12 @@ Table: `prices`
 CREATE TABLE IF NOT EXISTS prices (
     ticker    TEXT    NOT NULL,
     date      TEXT    NOT NULL,
-    open      REAL,
-    high      REAL,
-    low       REAL,
-    close     REAL,
-    adj_close REAL,
-    volume    INTEGER,
+    open      float64,
+    high      float64,
+    low       float64,
+    close     float64,
+    volume    int64,
+    adj_close float64
     PRIMARY KEY (ticker, date)
 );
 ```
@@ -138,3 +138,4 @@ CREATE TABLE IF NOT EXISTS prices (
 - **FX has no real volume or adjusted close.** yfinance returns volume = 0 for GBP/USD; this is stored as NULL. Adj close equals close.
 - **Different market calendars.** US and UK markets have different holidays, so tickers won't all have the same dates. This is expected, not a data gap.
 - **Time zones.** Dates are the exchange's local trading date.
+- **Auto_adjust.** to get adj_close you must add auto_adjust=false into arguemnt.

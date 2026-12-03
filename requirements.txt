@@ -1,3 +1,5 @@
 pandas
 jupyter 
 matplotlib
+requests
+yfinance
