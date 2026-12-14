@@ -1,0 +1,7 @@
+[data]
+tickers = ["AAPL", "MSFT", "TSLA", "NVDA", "META"]
+start_date = 2020-01-01
+end_date = "today"
+
+[storage]
+db_path = "data/data/market_data.db"

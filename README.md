@@ -139,3 +139,17 @@ CREATE TABLE IF NOT EXISTS prices (
 - **Different market calendars.** US and UK markets have different holidays, so tickers won't all have the same dates. This is expected, not a data gap.
 - **Time zones.** Dates are the exchange's local trading date.
 - **Auto_adjust.** to get adj_close you must add auto_adjust=false into arguemnt.
+
+
+# Dummy CSV: What's broken: 
+
+What's broken, and where
+Problem	Where	What clean_prices should do
+1-day gap	Wed 4 Nov is missing	Add the row and forward-fill it from 3 Nov
+Junk text in a number column	5 Nov close is --	Convert to NaN (don't crash)
+Spaces around a number	6 Nov open is 231.80	Should end up as 231.8
+Commas in volume	6 Nov and 24 Nov (quoted, because the CSV itself uses commas)	Strip the commas → 39876300
+Out of order	10 Nov comes before 9 Nov	Sort ascending
+Duplicate date	11 Nov appears twice with different prices	Keep one (decide: first or last?)
+Empty cell	12 Nov volume is blank	NaN
+4-day gap	16–19 Nov missing (Mon–Thu)	Flag the gap; fill at most 16 Nov and leave 17–19 Nov as NaN

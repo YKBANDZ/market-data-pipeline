@@ -225,4 +225,7 @@ __marimo__/
 
 #database
 
-data/*.db
+data/*.db  
+
+#logs 
+logs/
