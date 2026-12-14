@@ -2,10 +2,11 @@ import tomllib
 import pathlib
 from pathlib import Path
 import logging
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
-def load_config(path: str) -> dict:
+def load_config(path: str) -> dict[str, Any]:
     config_path = Path(path)
     if not config_path.exists():
         logger.error("Config file not found", config_path())

@@ -76,10 +76,10 @@ def clean_prices(df: pd.DataFrame, ticker: str = "unknown") -> pd.DataFrame:
     df.loc[new_rows, NUMERIC_COLS] = filled.loc[new_rows]
 
     n_filled = int(new_rows.sum() - df.loc[new_rows, "close"].isna().sum())
-    n_unfilled = int(df.loc[new_rows, "close"].isna().sum)
+    n_unfilled = int(df.loc[new_rows, "close"].isna().sum())
     logger.info("%s: forward filled %d, missing day(s)", ticker, n_filled)
     if n_unfilled:
-        logger.info("%s: %d missing day(s) left as NaN (gap too long to fill)", ticket, n_unfilled)
+        logger.info("%s: %d missing day(s) left as NaN (gap too long to fill)", ticker, n_unfilled)
 
     df["gap_flag"] = df["gap_flag"].fillna(False).astype(bool)
 

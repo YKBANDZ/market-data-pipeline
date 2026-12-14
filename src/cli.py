@@ -14,7 +14,6 @@ from src.config import load_config
 logger = logging.getLogger(__name__)
 
 def setup_logging(level:str) -> None:
-        config = load_config(args.config)
         formatter = logging.Formatter(
         "%(asctime)s %(levelname)-8s %(name)s: %(message)s"
     )
